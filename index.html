@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="ENTRA EXPERIENCES — Curaduría, gestión y acompañamiento de experiencias."/>
+<meta name="theme-color" content="#f7f6fb"/>
+<title>ENTRA EXPERIENCES</title>
+<style>
+:root{--bg:#f7f6fb;--card:#fff;--text:#10121a;--muted:#4b5060;--muted2:#6a7186;--line:rgba(16,18,26,.10);
+--accent:#3b82f6;--accent2:#22c55e;--shadow:0 18px 60px rgba(16,18,26,.10);--r:22px;--r2:16px;--max:1180px;
+--ease:cubic-bezier(.2,.8,.2,1);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.35;overflow-x:hidden;
+background:radial-gradient(900px 700px at 10% 0%,rgba(59,130,246,.14),transparent 55%),
+radial-gradient(850px 650px at 90% 10%,rgba(34,197,94,.12),transparent 50%),
+radial-gradient(900px 700px at 50% 115%,rgba(16,18,26,.06),transparent 55%),var(--bg)}
+a{color:inherit;text-decoration:none}.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(247,246,251,.78);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;font-size:12px;min-width:260px}
+.mark{width:30px;height:30px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(59,130,246,.18),rgba(34,197,94,.14));
+border:1px solid rgba(16,18,26,.10);box-shadow:0 10px 26px rgba(16,18,26,.08)}
+.mark:before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--accent),var(--accent2));
+box-shadow:0 0 0 6px rgba(59,130,246,.10);display:block}
+nav ul{list-style:none;display:flex;gap:14px;margin:0;padding:0;color:var(--muted);font-size:13px;font-weight:800}
+nav a{padding:10px 10px;border-radius:999px;transition:.2s var(--ease)}nav a:hover{background:rgba(16,18,26,.06);color:var(--text)}
+.ctaRow{display:flex;gap:10px;align-items:center;justify-content:flex-end;min-width:360px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 14px;border-radius:999px;border:1px solid var(--line);
+background:rgba(255,255,255,.75);color:var(--text);font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;
+transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.92);border-color:rgba(16,18,26,.16);box-shadow:0 10px 30px rgba(16,18,26,.10)}
+.btn.primary{background:linear-gradient(180deg,rgba(59,130,246,1),rgba(37,99,235,1));color:#fff;border-color:rgba(37,99,235,.35)}
+.btn.primary:hover{background:linear-gradient(180deg,rgba(34,197,94,1),rgba(22,163,74,1));border-color:rgba(22,163,74,.35)}
+.btn.ghost{background:rgba(255,255,255,.55)}
+.select{appearance:none;padding:11px 40px 11px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);
+font-weight:900;font-size:13px;color:var(--text);cursor:pointer;transition:.2s var(--ease)}
+.select:hover{background:rgba(255,255,255,.92);border-color:rgba(16,18,26,.16)}
+.selectWrap{position:relative}.selectWrap:after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+color:var(--muted);pointer-events:none;font-size:12px}
+.menuBtn{display:none}@media (max-width:980px){nav ul{display:none}.menuBtn{display:inline-flex}.ctaRow{min-width:auto}.brand{min-width:auto}}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.30);display:none;z-index:100}.drawer.open{display:block}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,92vw);background:rgba(255,255,255,.96);border-left:1px solid var(--line);
+box-shadow:var(--shadow);padding:18px;transform:translateX(102%);transition:transform .28s var(--ease)}
+.drawer.open .sheet{transform:translateX(0%)}.sheetTop{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sheet ul{list-style:none;padding:12px 0 0;margin:0;display:grid;gap:6px}.sheet a{display:block;padding:12px;border-radius:14px;color:var(--muted);font-weight:900}
+.sheet a:hover{background:rgba(16,18,26,.06);color:var(--text)}.sheet .sheetCtas{display:grid;gap:10px;padding-top:12px}
+.hero{padding:46px 0 18px}.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}
+@media (max-width:980px){.heroGrid{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.heroMain{padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{display:inline-flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:900}
+h1{margin:14px 0 10px;font-size:clamp(34px,5.3vw,54px);line-height:1.04;letter-spacing:-.02em}
+.subtitle{color:var(--muted);font-size:16px;max-width:66ch}.heroActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hint{color:var(--muted);font-size:13px;max-width:78ch}
+.heroMeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+font-size:12px;background:rgba(255,255,255,.65);font-weight:900}.pill b{color:var(--text);font-weight:1000}
+.heroAside{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:340px}
+.stat{border:1px solid var(--line);border-radius:var(--r2);padding:14px;background:rgba(59,130,246,.06)}
+.stat.alt{background:rgba(34,197,94,.06)}.stat .label{color:var(--muted2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:900}
+.stat .value{margin-top:8px;font-size:20px;font-weight:1000;letter-spacing:-.02em}.stat .desc{margin-top:6px;color:var(--muted);font-size:13px}
+section{padding:22px 0}.sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.70);padding:8px 10px;border-radius:999px;font-size:12px;font-weight:900;color:var(--muted);
+cursor:pointer;transition:.2s var(--ease)}.chip:hover{background:rgba(255,255,255,.92);color:var(--text)}
+.chip.active{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25);color:rgba(37,99,235,1)}
+.searchWrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.input{padding:11px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);font-weight:900;font-size:13px;color:var(--text);
+outline:none;min-width:min(420px,72vw)}
+.input:focus{border-color:rgba(59,130,246,.30);box-shadow:0 0 0 6px rgba(59,130,246,.10);background:rgba(255,255,255,.92)}
+@media (max-width:620px){.input{min-width:100%}.searchWrap{width:100%}}
+.pkgGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.pkg{grid-column:span 4;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.86);box-shadow:0 12px 40px rgba(16,18,26,.10);
+overflow:hidden;cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease);position:relative}
+.pkg:hover{transform:translateY(-2px);box-shadow:0 18px 55px rgba(16,18,26,.12)}
+.pkgImg{width:100%;height:172px;background:linear-gradient(120deg,rgba(59,130,246,.20),rgba(34,197,94,.16));overflow:hidden}
+.pkgImg img{width:100%;height:100%;object-fit:cover;display:block}
+.pkgBody{padding:14px 14px 16px}.tag{display:inline-flex;font-family:var(--mono);font-size:11px;color:rgba(37,99,235,.92);letter-spacing:.16em;
+text-transform:uppercase;font-weight:1000}
+.pkg h3{margin:10px 0 6px;font-size:16px;letter-spacing:-.01em}
+.pkg p{margin:0;color:var(--muted);font-size:13px}
+.miniRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini{font-size:12px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.75);padding:7px 9px;border-radius:999px;font-weight:900}
+.price{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:8px 10px;border-radius:999px;
+font-size:12px;font-weight:1000;color:rgba(22,163,74,1);box-shadow:0 10px 26px rgba(16,18,26,.10)}
+@media (max-width:980px){.pkg{grid-column:span 6}}@media (max-width:620px){.pkg{grid-column:span 12}}
+.steps{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.step{grid-column:span 3;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.86);box-shadow:0 12px 40px rgba(16,18,26,.08)}
+.step .n{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,.12);
+border:1px solid rgba(37,99,235,.18);font-weight:1000;color:rgba(37,99,235,1)}
+.step h4{margin:12px 0 6px;font-size:14px;font-weight:1000}.step p{margin:0;color:var(--muted);font-size:13px;font-weight:800}
+@media (max-width:980px){.step{grid-column:span 6}}@media (max-width:620px){.step{grid-column:span 12}}
+.ctaCard{padding:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(59,130,246,.10),rgba(34,197,94,.10))}
+.ctaText h3{margin:0 0 6px;font-size:18px;font-weight:1000}.ctaText p{margin:0;color:var(--muted);font-size:13px;font-weight:800}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);margin-top:22px}
+.foot{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+@media (max-width:920px){.foot{grid-template-columns:1fr}}
+.legal{color:var(--muted);font-size:12px;line-height:1.45;font-weight:700}
+.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.links a{color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.75);padding:10px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.92)}
+.waFloat{position:fixed;right:16px;bottom:16px;z-index:500;display:flex;gap:10px;align-items:center}
+.waBubble{display:none;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:10px 12px;border-radius:999px;font-weight:900;color:var(--text);box-shadow:var(--shadow)}
+.waBtn{width:56px;height:56px;border-radius:18px;border:1px solid rgba(22,163,74,.25);background:rgba(34,197,94,.12);display:grid;place-items:center;cursor:pointer;
+box-shadow:var(--shadow);transition:.2s var(--ease)}
+.waBtn:hover{transform:translateY(-2px);background:rgba(34,197,94,.16)}
+.waIcon{width:28px;height:28px;background:linear-gradient(180deg,rgba(34,197,94,1),rgba(22,163,74,1));
+-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="black" d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.27-1.41-.84-.75-1.41-1.67-1.58-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.49.07-.75.35-.26.28-.99.97-.99 2.36 0 1.39 1.02 2.73 1.16 2.92.14.19 2.01 3.07 4.87 4.31.68.29 1.21.46 1.62.59.68.22 1.29.19 1.78.12.54-.08 1.66-.68 1.9-1.33.23-.66.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.02 3C9.39 3 4 8.22 4 14.65c0 2.55.85 4.91 2.28 6.83L5 29l7.66-1.99c1.78.95 3.82 1.49 5.96 1.49 6.63 0 12.02-5.22 12.02-11.65C30.64 8.22 22.65 3 16.02 3zm0 22.03c-1.96 0-3.77-.56-5.3-1.52l-.38-.24-4.55 1.18 1.22-4.32-.25-.41c-1.24-1.79-1.97-3.95-1.97-6.23 0-6.02 5.07-10.93 11.23-10.93 6.16 0 11.23 4.9 11.23 10.93 0 6.03-5.07 10.93-11.23 10.93z"/></svg>') center/contain no-repeat;
+mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="black" d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.27-1.41-.84-.75-1.41-1.67-1.58-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.49.07-.75.35-.26.28-.99.97-.99 2.36 0 1.39 1.02 2.73 1.16 2.92.14.19 2.01 3.07 4.87 4.31.68.29 1.21.46 1.62.59.68.22 1.29.19 1.78.12.54-.08 1.66-.68 1.9-1.33.23-.66.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.02 3C9.39 3 4 8.22 4 14.65c0 2.55.85 4.91 2.28 6.83L5 29l7.66-1.99c1.78.95 3.82 1.49 5.96 1.49 6.63 0 12.02 5.22 12.02-11.65C30.64 8.22 22.65 3 16.02 3zm0 22.03c-1.96 0-3.77-.56-5.3-1.52l-.38-.24-4.55 1.18 1.22-4.32-.25-.41c-1.24-1.79-1.97-3.95-1.97-6.23 0-6.02 5.07-10.93 11.23-10.93 6.16 0 11.23 4.9 11.23 10.93 0 6.03-5.07 10.93-11.23 10.93z"/></svg>') center/contain no-repeat}
+@media (min-width:980px){.waBubble{display:block}}html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="nav">
+<a class="brand" href="#top"><span class="mark"></span><span>ENTRA EXPERIENCES</span></a>
+<nav><ul>
+<li><a href="#catalog" data-i18n="nav_catalog">Catálogo</a></li>
+<li><a href="#how" data-i18n="nav_how">Cómo funciona</a></li>
+<li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+<li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
+</ul></nav>
+<div class="ctaRow">
+<button class="btn menuBtn" id="openMenu" type="button" data-i18n="nav_menu">Menú</button>
+<div class="selectWrap"><select class="select" id="langSelect" aria-label="Idioma">
+<option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option>
+</select></div>
+<button class="btn ghost" id="infoCTA" type="button" data-i18n="nav_info">Quiero info</button>
+<button class="btn primary" id="catalogCTA" type="button" data-i18n="nav_view">Ver catálogo</button>
+</div></div></div></header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="sheetTop">
+      <div class="brand" style="min-width:auto"><span class="mark"></span><span>ENTRA EXPERIENCES</span></div>
+      <button class="btn" id="closeMenu" type="button" data-i18n="nav_close">Cerrar</button>
+    </div>
+    <ul>
+      <li><a class="drawerLink" href="#catalog" data-i18n="nav_catalog">Catálogo</a></li>
+      <li><a class="drawerLink" href="#how" data-i18n="nav_how">Cómo funciona</a></li>
+      <li><a class="drawerLink" href="#faq" data-i18n="nav_faq">FAQ</a></li>
+      <li><a class="drawerLink" href="#contact" data-i18n="nav_contact">Contacto</a></li>
+    </ul>
+    <div class="sheetCtas">
+      <button class="btn primary" id="drawerCatalog" type="button" data-i18n="nav_view">Ver catálogo</button>
+      <button class="btn ghost" id="drawerInfo" type="button" data-i18n="nav_info">Quiero info</button>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero"><div class="wrap"><div class="heroGrid">
+  <div class="card heroMain">
+    <div>
+      <div class="kicker" data-i18n="kicker">EXPERIENCIAS · ACCESO · HOSPITALITY</div>
+      <h1 data-i18n="hero_title">Todo resuelto. Vos solo lo vivís.</h1>
+      <p class="subtitle" data-i18n="hero_subtitle">ENTRA EXPERIENCES gestiona experiencias: mesas, recitales, fútbol y paquetes internacionales (World Cup 2026). Además, temporadas Punta · Mar del Plata · Tulum.</p>
+      <div class="heroActions">
+        <button class="btn primary" id="heroCatalog" type="button" data-i18n="hero_catalog">Ver catálogo</button>
+        <button class="btn ghost" id="heroInfo" type="button" data-i18n="hero_info">Quiero info</button>
+      </div>
+      <div class="heroMeta">
+        <span class="pill"><b data-i18n="pill_1_b">1 contacto</b> <span data-i18n="pill_1_t">para todo</span></span>
+        <span class="pill"><b data-i18n="pill_2_b">Opciones claras</b> <span data-i18n="pill_2_t">sin vueltas</span></span>
+        <span class="pill"><b data-i18n="pill_3_b">Soporte</b> <span data-i18n="pill_3_t">antes y después</span></span>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:14px" data-i18n="hero_note">Tip: tocá una experiencia → se abre el detalle → botón “Quiero info” te manda a WhatsApp con el mensaje listo.</div>
+  </div>
+
+  <aside class="card heroAside">
+    <div class="stat">
+      <div class="label" data-i18n="stat1_l">Qué hacemos</div>
+      <div class="value" data-i18n="stat1_v">Curaduría + gestión</div>
+      <div class="desc" data-i18n="stat1_d">Armamos y coordinamos experiencias con partners y operadores.</div>
+    </div>
+    <div class="stat alt">
+      <div class="label" data-i18n="stat2_l">Dónde</div>
+      <div class="value" data-i18n="stat2_v">Argentina · Worldwide</div>
+      <div class="desc" data-i18n="stat2_d">CABA/BA + temporadas y destinos internacionales.</div>
+    </div>
+    <div class="stat">
+      <div class="label" data-i18n="stat3_l">Contacto</div>
+      <div class="value" data-i18n="stat3_v">WhatsApp directo</div>
+      <div class="desc" data-i18n="stat3_d">Te atendemos rápido y con info clara.</div>
+    </div>
+  </aside>
+</div></div></section>
+
+<section id="catalog"><div class="wrap">
+  <div class="sectionHead">
+    <div>
+      <h2 data-i18n="catalog_title">Catálogo de experiencias</h2>
+      <div class="hint" data-i18n="catalog_hint">Filtrá por categoría o buscá por lugar/artista/evento. Si querés algo específico, pedís info y lo diseñamos.</div>
+    </div>
+    <button class="btn primary" id="catalogInfo" type="button" data-i18n="nav_info">Quiero info</button>
+  </div>
+
+  <div class="controls">
+    <div class="chips" id="chips"></div>
+    <div class="searchWrap"><input class="input" id="search" type="search" placeholder="Buscar: River, Movistar, Jet, Mute, World Cup…"/></div>
+  </div>
+
+  <div class="pkgGrid" id="pkgGrid"></div>
+  <div class="hint" id="emptyState" style="display:none;margin-top:10px" data-i18n="empty">No hay resultados.</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sectionHead"><div>
+    <h2 data-i18n="how_title">Cómo funciona</h2>
+    <div class="hint" data-i18n="how_hint">Proceso simple. Lo complejo queda de nuestro lado.</div>
+  </div></div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h4 data-i18n="how_1_t">Elegís</h4><p data-i18n="how_1_d">Abrís una experiencia y ves qué incluye.</p></div>
+    <div class="step"><div class="n">2</div><h4 data-i18n="how_2_t">Pedís info</h4><p data-i18n="how_2_d">WhatsApp se abre con el mensaje armado.</p></div>
+    <div class="step"><div class="n">3</div><h4 data-i18n="how_3_t">Coordinamos</h4><p data-i18n="how_3_d">Confirmación + coordinación con partners.</p></div>
+    <div class="step"><div class="n">4</div><h4 data-i18n="how_4_t">Listo</h4><p data-i18n="how_4_d">Entrega, soporte y seguimiento.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="card ctaCard" id="contact">
+    <div class="ctaText">
+      <h3 data-i18n="bottom_title">¿Querés que te asesoremos?</h3>
+      <p data-i18n="bottom_desc">Contanos qué buscás y te recomendamos el plan ideal.</p>
+    </div>
+    <button class="btn primary" id="bottomInfo" type="button" data-i18n="nav_info">Quiero info</button>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sectionHead"><div>
+    <h2 data-i18n="faq_title">FAQ</h2>
+    <div class="hint" data-i18n="faq_hint">Respuestas claras, sin letras chicas raras.</div>
+  </div></div>
+
+  <div class="steps">
+    <div class="step"><div class="n">?</div><h4 data-i18n="faq_1_t">¿Qué vendemos?</h4><p data-i18n="faq_1_d">Gestión de experiencias.</p></div>
+    <div class="step"><div class="n">?</div><h4 data-i18n="faq_2_t">¿Qué incluye?</h4><p data-i18n="faq_2_d">Lo indicado en cada experiencia.</p></div>
+    <div class="step"><div class="n">?</div><h4 data-i18n="faq_3_t">¿Cómo consulto?</h4><p data-i18n="faq_3_d">“Quiero info” abre WhatsApp con un mensaje listo.</p></div>
+    <div class="step"><div class="n">?</div><h4 data-i18n="faq_4_t">¿Quién provee servicios?</h4><p data-i18n="faq_4_d">Algunas partes pueden ser provistas por partners externos.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="foot">
+  <div>
+    <div class="brand" style="margin-bottom:10px;min-width:auto"><span class="mark"></span><span>ENTRA EXPERIENCES</span></div>
+    <p class="legal" data-i18n="legal">ENTRA EXPERIENCES actúa como agencia de <b>curaduría, gestión y acompañamiento</b> de experiencias. Componentes asociados pueden ser provistos por partners externos, sujetos a disponibilidad. Este sitio es informativo.</p>
+    <p class="legal" style="opacity:.85;margin-top:10px">© <span id="year"></span> ENTRA EXPERIENCES · <span data-i18n="foot_mail">Mail:</span> <span id="mail"></span></p>
+  </div>
+  <div class="links">
+    <a href="#catalog" data-i18n="nav_catalog">Catálogo</a>
+    <a href="#how" data-i18n="nav_how">Cómo funciona</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#contact" data-i18n="nav_contact">Contacto</a>
+  </div>
+</div></div></footer>
+
+<div class="modalOverlay" id="modalOverlay" aria-hidden="true" style="position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:200;padding:18px">
+  <div class="card" style="width:min(920px,96vw);background:rgba(255,255,255,.98);overflow:hidden">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 16px 10px;border-bottom:1px solid var(--line)">
+      <div>
+        <div class="tag" id="modalTag">EXPERIENCE</div>
+        <h3 id="modalName" style="margin:8px 0 0;font-size:18px;font-weight:1000">Experiencia</h3>
+        <div class="hint" id="modalMeta" style="margin-top:6px"></div>
+      </div>
+      <button class="btn" id="closeModal" type="button" data-i18n="modal_close">Cerrar</button>
+    </div>
+
+    <div id="modalTabs" style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92)">
+      <button class="chip active" data-tab="overview" data-i18n="tab_overview">Overview</button>
+      <button class="chip" data-tab="includes" data-i18n="tab_includes">Incluye</button>
+      <button class="chip" data-tab="itinerary" data-i18n="tab_itinerary">Itinerario</button>
+      <button class="chip" data-tab="terms" data-i18n="tab_terms">Condiciones</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px" id="modalBody">
+      <div class="card" style="border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);height:270px">
+        <img id="modalImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/>
+      </div>
+
+      <div class="card" id="panelOverview" style="border-radius:var(--r2);padding:14px;background:rgba(59,130,246,.05);border:1px solid var(--line)">
+        <div class="hint" style="letter-spacing:.12em;text-transform:uppercase;font-weight:1000;color:var(--muted2);margin-bottom:10px" data-i18n="panel_overview">Overview</div>
+        <p id="modalOverview" style="margin:0;color:var(--muted);font-size:13px;font-weight:800;line-height:1.45"></p>
+      </div>
+
+      <div class="card" id="panelIncludes" style="display:none;border-radius:var(--r2);padding:14px;background:rgba(59,130,246,.05);border:1px solid var(--line)">
+        <div class="hint" style="letter-spacing:.12em;text-transform:uppercase;font-weight:1000;color:var(--muted2);margin-bottom:10px" data-i18n="modal_includes">Incluye</div>
+        <ul id="modalIncludes" style="margin:0;padding-left:18px;color:var(--muted);font-size:13px;font-weight:800"></ul>
+      </div>
+
+      <div class="card" id="panelItinerary" style="display:none;border-radius:var(--r2);padding:14px;background:rgba(59,130,246,.05);border:1px solid var(--line)">
+        <div class="hint" style="letter-spacing:.12em;text-transform:uppercase;font-weight:1000;color:var(--muted2);margin-bottom:10px" data-i18n="panel_itinerary">Itinerario</div>
+        <ul id="modalItinerary" style="margin:0;padding-left:18px;color:var(--muted);font-size:13px;font-weight:800"></ul>
+      </div>
+
+      <div class="card" id="panelTerms" style="display:none;border-radius:var(--r2);padding:14px;background:rgba(59,130,246,.05);border:1px solid var(--line)">
+        <div class="hint" style="letter-spacing:.12em;text-transform:uppercase;font-weight:1000;color:var(--muted2);margin-bottom:10px" data-i18n="panel_terms">Condiciones</div>
+        <ul id="modalTerms" style="margin:0;padding-left:18px;color:var(--muted);font-size:13px;font-weight:800"></ul>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 16px;justify-content:flex-end">
+      <button class="btn ghost" id="modalCopy" type="button" data-i18n="modal_copy">Copiar info</button>
+      <button class="btn primary" id="modalInfo" type="button" data-i18n="modal_whatsapp">Quiero info por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="waFloat"><div class="waBubble" data-i18n="wa_bubble">¿Dudas? WhatsApp</div><div class="waBtn" id="waFloatBtn" role="button" tabindex="0"><div class="waIcon"></div></div></div>
+
+</main>
+
+<script>
+const WHATSAPP_NUMBER="5491166797249";
+const CONTACT_EMAIL="Joacomazzo23@gmail.com";
+
+const I18N={
+es:{nav_catalog:"Catálogo",nav_how:"Cómo funciona",nav_faq:"FAQ",nav_contact:"Contacto",nav_menu:"Menú",nav_close:"Cerrar",nav_info:"Quiero info",nav_view:"Ver catálogo",
+kicker:"EXPERIENCIAS · ACCESO · HOSPITALITY",hero_title:"Todo resuelto. Vos solo lo vivís.",
+hero_subtitle:"ENTRA EXPERIENCES gestiona experiencias: mesas, recitales, fútbol y paquetes internacionales (World Cup 2026). Además, temporadas Punta · Mar del Plata · Tulum.",
+hero_catalog:"Ver catálogo",hero_info:"Quiero info",pill_1_b:"1 contacto",pill_1_t:"para todo",pill_2_b:"Opciones claras",pill_2_t:"sin vueltas",pill_3_b:"Soporte",pill_3_t:"antes y después",
+hero_note:"Tip: tocá una experiencia → se abre el detalle → botón “Quiero info” te manda a WhatsApp con el mensaje listo.",
+stat1_l:"Qué hacemos",stat1_v:"Curaduría + gestión",stat1_d:"Armamos y coordinamos experiencias con partners y operadores.",
+stat2_l:"Dónde",stat2_v:"Argentina · Worldwide",stat2_d:"CABA/BA + temporadas y destinos internacionales.",
+stat3_l:"Contacto",stat3_v:"WhatsApp directo",stat3_d:"Te atendemos rápido y con info clara.",
+catalog_title:"Catálogo de experiencias",catalog_hint:"Filtrá por categoría o buscá por lugar/artista/evento. Si querés algo específico, pedís info y lo diseñamos.",
+empty:"No hay resultados. Probá otro filtro o buscá distinto.",
+how_title:"Cómo funciona",how_hint:"Proceso simple. Lo complejo queda de nuestro lado.",how_1_t:"Elegís",how_1_d:"Abrís una experiencia y ves qué incluye.",
+how_2_t:"Pedís info",how_2_d:"WhatsApp se abre con el mensaje armado.",how_3_t:"Coordinamos",how_3_d:"Confirmación + coordinación con partners.",how_4_t:"Listo",how_4_d:"Entrega, soporte y seguimiento.",
+bottom_title:"¿Querés que te asesoremos?",bottom_desc:"Contanos qué buscás y te recomendamos el plan ideal.",
+faq_title:"FAQ",faq_hint:"Respuestas claras, sin letras chicas raras.",faq_1_t:"¿Qué vendemos?",faq_1_d:"Gestión de experiencias: curaduría, coordinación, acompañamiento y soporte.",
+faq_2_t:"¿Qué incluye?",faq_2_d:"Lo indicado en cada experiencia. Ajustes y upgrades según disponibilidad.",
+faq_3_t:"¿Cómo consulto?",faq_3_d:"“Quiero info” abre WhatsApp con un mensaje listo para enviar.",
+faq_4_t:"¿Quién provee servicios?",faq_4_d:"Partes de la experiencia pueden ser provistas por partners/operadores externos.",
+modal_close:"Cerrar",tab_overview:"Overview",tab_includes:"Incluye",tab_itinerary:"Itinerario",tab_terms:"Condiciones",panel_overview:"Overview",modal_includes:"Incluye",panel_itinerary:"Itinerario",panel_terms:"Condiciones",
+modal_copy:"Copiar info",modal_whatsapp:"Quiero info por WhatsApp",foot_mail:"Mail:",
+legal:"ENTRA EXPERIENCES actúa como agencia de <b>curaduría, gestión y acompañamiento</b> de experiencias. Componentes asociados (accesos, traslados, hospitality, etc.) pueden ser provistos por operadores y partners externos, sujetos a disponibilidad. Este sitio es informativo y no constituye una oferta pública de venta de tickets o servicios aislados.",
+wa_bubble:"¿Dudas? WhatsApp",wa_generic:"Hola 👋 Quiero info sobre ENTRA EXPERIENCES. Me interesa armar una experiencia. ¿Me pasás opciones?"},
+en:{nav_catalog:"Catalog",nav_how:"How it works",nav_faq:"FAQ",nav_contact:"Contact",nav_menu:"Menu",nav_close:"Close",nav_info:"Get info",nav_view:"View catalog",
+kicker:"EXPERIENCES · ACCESS · HOSPITALITY",hero_title:"Handled. You just enjoy it.",
+hero_subtitle:"ENTRA EXPERIENCES manages experiences: nightlife tables, concerts, football, and international packages (World Cup 2026). Plus seasonal destinations: Punta · Mar del Plata · Tulum.",
+hero_catalog:"View catalog",hero_info:"Get info",pill_1_b:"One contact",pill_1_t:"for everything",pill_2_b:"Clear options",pill_2_t:"no friction",pill_3_b:"Support",pill_3_t:"before & after",
+hero_note:"Tip: tap an experience → details open → “Get info” sends you to WhatsApp with a ready message.",
+stat1_l:"What we do",stat1_v:"Curation + management",stat1_d:"We design and coordinate experiences with partners/operators.",
+stat2_l:"Where",stat2_v:"Argentina · Worldwide",stat2_d:"Buenos Aires + seasons and international destinations.",
+stat3_l:"Contact",stat3_v:"WhatsApp",stat3_d:"Fast replies, clear info.",
+catalog_title:"Experience catalog",catalog_hint:"Filter by category or search by venue/artist/event. If you want something specific, request info and we’ll design it.",
+empty:"No results. Try another filter or search.",
+how_title:"How it works",how_hint:"Simple process. The hard part is on us.",how_1_t:"Pick",how_1_d:"Open an experience and review what’s included.",
+how_2_t:"Request info",how_2_d:"WhatsApp opens with a ready message.",how_3_t:"We coordinate",how_3_d:"Confirmation + partner coordination.",how_4_t:"Done",how_4_d:"Delivery, support and follow-up.",
+bottom_title:"Want a recommendation?",bottom_desc:"Tell us what you want and we’ll suggest the best option.",
+faq_title:"FAQ",faq_hint:"Clear answers. No weird fine print.",
+faq_1_t:"What do you sell?",faq_1_d:"Experience management: curation, coordination, support and follow-up.",
+faq_2_t:"What’s included?",faq_2_d:"What’s listed in each experience. Adjustments/upgrades subject to availability.",
+faq_3_t:"How do I ask?",faq_3_d:"“Get info” opens WhatsApp with a ready-to-send message.",
+faq_4_t:"Who provides services?",faq_4_d:"Parts of the experience may be provided by external partners/operators.",
+modal_close:"Close",tab_overview:"Overview",tab_includes:"Includes",tab_itinerary:"Itinerary",tab_terms:"Terms",panel_overview:"Overview",modal_includes:"Includes",panel_itinerary:"Itinerary",panel_terms:"Terms",
+modal_copy:"Copy info",modal_whatsapp:"Get info on WhatsApp",foot_mail:"Email:",
+legal:"ENTRA EXPERIENCES operates as an <b>experience curation, management and support</b> agency. Components (access, transfers, hospitality, etc.) may be provided by external partners and are subject to availability. This website is informational and does not constitute a public offer to sell standalone tickets or services.",
+wa_bubble:"Questions? WhatsApp",wa_generic:"Hi 👋 I want info about ENTRA EXPERIENCES. I’d like to build an experience. Can you share options?"},
+pt:{nav_catalog:"Catálogo",nav_how:"Como funciona",nav_faq:"FAQ",nav_contact:"Contato",nav_menu:"Menu",nav_close:"Fechar",nav_info:"Quero info",nav_view:"Ver catálogo",
+kicker:"EXPERIÊNCIAS · ACESSO · HOSPITALITY",hero_title:"Resolvido. Você só curte.",
+hero_subtitle:"A ENTRA EXPERIENCES gerencia experiências: mesas, shows, futebol e pacotes internacionais (World Cup 2026). Também destinos de temporada: Punta · Mar del Plata · Tulum.",
+hero_catalog:"Ver catálogo",hero_info:"Quero info",pill_1_b:"1 contato",pill_1_t:"para tudo",pill_2_b:"Opções claras",pill_2_t:"sem fricção",pill_3_b:"Suporte",pill_3_t:"antes e depois",
+hero_note:"Dica: toque em uma experiência → abre o detalhe → “Quero info” te manda para o WhatsApp com mensagem pronta.",
+stat1_l:"O que fazemos",stat1_v:"Curadoria + gestão",stat1_d:"Desenhamos e coordenamos experiências com parceiros/operadores.",
+stat2_l:"Onde",stat2_v:"Argentina · Mundo",stat2_d:"Buenos Aires + temporadas e destinos internacionais.",
+stat3_l:"Contato",stat3_v:"WhatsApp",stat3_d:"Resposta rápida e info clara.",
+catalog_title:"Catálogo de experiências",catalog_hint:"Filtre por categoria ou busque por local/artista/evento. Se quiser algo específico, peça info e desenhamos.",
+empty:"Sem resultados. Tente outro filtro ou busca.",
+how_title:"Como funciona",how_hint:"Processo simples. O complexo fica com a gente.",how_1_t:"Escolhe",how_1_d:"Abra uma experiência e veja o que inclui.",
+how_2_t:"Pede info",how_2_d:"O WhatsApp abre com mensagem pronta.",how_3_t:"Coordenamos",how_3_d:"Confirmação + coordenação com parceiros.",how_4_t:"Pronto",how_4_d:"Entrega, suporte e acompanhamento.",
+bottom_title:"Quer uma recomendação?",bottom_desc:"Conte o que procura e sugerimos a melhor opção.",
+faq_title:"FAQ",faq_hint:"Respostas claras. Sem letra miúda estranha.",
+faq_1_t:"O que vendemos?",faq_1_d:"Gestão de experiências: curadoria, coordenação, suporte e acompanhamento.",
+faq_2_t:"O que inclui?",faq_2_d:"O que está listado em cada experiência. Ajustes/upgrades conforme disponibilidade.",
+faq_3_t:"Como consulto?",faq_3_d:"“Quero info” abre o WhatsApp com mensagem pronta.",
+faq_4_t:"Quem fornece serviços?",faq_4_d:"Partes da experiência podem ser fornecidas por parceiros/operadores externos.",
+modal_close:"Fechar",tab_overview:"Overview",tab_includes:"Inclui",tab_itinerary:"Roteiro",tab_terms:"Condições",panel_overview:"Overview",modal_includes:"Inclui",panel_itinerary:"Roteiro",panel_terms:"Condições",
+modal_copy:"Copiar info",modal_whatsapp:"Quero info no WhatsApp",foot_mail:"Email:",
+legal:"A ENTRA EXPERIENCES atua como agência de <b>curadoria, gestão e acompanhamento</b> de experiências. Componentes (acesso, traslados, hospitality etc.) podem ser fornecidos por parceiros externos, sujeitos à disponibilidade. Este site é informativo e não constitui uma oferta pública de venda de ingressos ou serviços isolados.",
+wa_bubble:"Dúvidas? WhatsApp",wa_generic:"Olá 👋 Quero info sobre a ENTRA EXPERIENCES. Quero montar uma experiência. Pode me enviar opções?"}
+};
+
+const CATEGORIES=[{key:"All",label:{es:"Todo",en:"All",pt:"Tudo"}},{key:"Nightlife",label:{es:"Nightlife",en:"Nightlife",pt:"Nightlife"}},{key:"Concerts",label:{es:"Recitales",en:"Concerts",pt:"Shows"}},{key:"Football",label:{es:"Fútbol",en:"Football",pt:"Futebol"}},{key:"World Cup 2026",label:{es:"World Cup 2026",en:"World Cup 2026",pt:"World Cup 2026"}},{key:"Summer 2027",label:{es:"Verano 2027",en:"Summer 2027",pt:"Verão 2027"}}];
+
+const IMG="assets/placeholder.svg";
+const EXPERIENCES=[
+{id:"nightlife-jet",category:"Nightlife",season:"All year",city:"Buenos Aires",tag:{es:"NIGHTLIFE",en:"NIGHTLIFE",pt:"NIGHTLIFE"},
+title:{es:"Mesa VIP (JET / Afrika / similares)",en:"VIP Table (JET / Afrika / similar)",pt:"Mesa VIP (JET / Afrika / similar)"},
+blurb:{es:"Mesa, timing, logística y soporte. Vos solo llegás y disfrutás.",en:"Table, timing, logistics and support. You just show up.",pt:"Mesa, horários, logística e suporte. Você só chega e curte."},
+priceBadge:{es:"A consultar",en:"On request",pt:"Sob consulta"},overview:{es:"Experiencia nocturna curada: coordinamos mesa/sector con partners, horarios, ingreso y soporte.",en:"Curated nightlife: we coordinate table/area with partners, entry and support.",pt:"Nightlife curado: coordenamos mesa/área com parceiros, entrada e suporte."},
+includes:{es:["Curaduría según fecha y vibe","Coordinación de mesa/sector (según disponibilidad)","Timing recomendado + pasos","Soporte por WhatsApp"],
+en:["Curation by date & vibe","Table/area coordination (subject to availability)","Recommended timing + steps","WhatsApp support"],
+pt:["Curadoria por data & vibe","Coordenação de mesa/área (sujeito a disponibilidade)","Horário recomendado + passos","Suporte via WhatsApp"]},
+itinerary:{es:["Brief rápido (fecha, personas, presupuesto)","Propuesta 1–2 opciones","Confirmación + coordinación","Soporte día del evento"],
+en:["Quick brief (date, people, budget)","1–2 options proposal","Confirmation + coordination","Event-day support"],
+pt:["Brief rápido (data, pessoas, orçamento)","Proposta com 1–2 opções","Confirmação + coordenação","Suporte no dia"]},
+terms:{es:["Sujeto a disponibilidad del venue/partners","Condiciones finales al momento de confirmar","No incluye consumiciones salvo que el venue lo indique"],
+en:["Subject to venue/partner availability","Final conditions at confirmation time","Does not include consumption unless stated by venue"],
+pt:["Sujeito à disponibilidade do local/parceiros","Condições finais na confirmação","Não inclui consumo salvo indicação do local"]},
+image:IMG,search:"jet afrika mesa vip nightlife buenos aires mandarine"},
+{id:"river-vip",category:"Concerts",season:"All year",city:"Buenos Aires",tag:{es:"RIVER PLATE",en:"RIVER PLATE",pt:"RIVER PLATE"},
+title:{es:"Experiencia VIP en River (Palco / Hospitality)",en:"VIP Experience at River (Box / Hospitality)",pt:"Experiência VIP no River (Camarote / Hospitality)"},
+blurb:{es:"Comodidad real: acceso, hospitality y coordinación para tu grupo.",en:"Real comfort: access, hospitality and coordination for your group.",pt:"Conforto real: acesso, hospitality e coordenação para seu grupo."},
+priceBadge:{es:"Según show",en:"Depends on show",pt:"Depende do show"},overview:{es:"Para recitales y eventos en el Monumental: coordinamos la experiencia completa (según disponibilidad).",
+en:"For concerts at Monumental: we coordinate the full experience (subject to availability).",
+pt:"Para shows no Monumental: coordenamos a experiência completa (sujeito a disponibilidade)."},
+includes:{es:["Asesoramiento de opciones de ubicación/hospitality","Coordinación de entrega/confirmación","Checklist de ingreso","Soporte"],
+en:["Advice on seating/hospitality options","Confirmation/delivery coordination","Entry checklist","Support"],
+pt:["Assessoria de opções de local/hospitality","Coordenação de confirmação/entrega","Checklist de entrada","Suporte"]},
+itinerary:{es:["Brief (evento + personas)","Propuesta","Confirmación","Seguimiento"],en:["Brief (event + people)","Proposal","Confirmation","Follow-up"],pt:["Brief (evento + pessoas)","Proposta","Confirmação","Follow-up"]},
+terms:{es:["Sujeto a disponibilidad","Condiciones del organizador/partner"],en:["Subject to availability","Organizer/partner terms apply"],pt:["Sujeito a disponibilidade","Regras do organizador/parceiro"]},
+image:IMG,search:"river monumental palco vip hospitality concierto"},
+{id:"movistar-vip",category:"Concerts",season:"All year",city:"Buenos Aires",tag:{es:"MOVISTAR",en:"MOVISTAR",pt:"MOVISTAR"},
+title:{es:"Experiencia VIP Movistar Arena",en:"Movistar Arena VIP Experience",pt:"Experiência VIP Movistar Arena"},
+blurb:{es:"Ingreso, ubicaciones y soporte, con coordinación prolija.",en:"Entry, seating and support, neatly coordinated.",pt:"Entrada, lugares e suporte, com coordenação organizada."},
+priceBadge:{es:"A consultar",en:"On request",pt:"Sob consulta"},overview:{es:"Ideal para resolver un plan premium sin estrés.",en:"Perfect for a premium plan with no stress.",pt:"Perfeito para um plano premium sem estresse."},
+includes:{es:["Curaduría de opciones","Coordinación de confirmación/entrega","Soporte por WhatsApp"],
+en:["Options curation","Confirmation/delivery coordination","WhatsApp support"],
+pt:["Curadoria de opções","Coordenação de confirmação/entrega","Suporte via WhatsApp"]},
+itinerary:{es:["Brief","Propuesta","Confirmación","Soporte"],en:["Brief","Proposal","Confirmation","Support"],pt:["Brief","Proposta","Confirmação","Suporte"]},
+terms:{es:["Sujeto a disponibilidad","Condiciones finales al confirmar"],en:["Subject to availability","Final terms at confirmation"],pt:["Sujeito a disponibilidade","Condições finais na confirmação"]},
+image:IMG,search:"movistar arena vip concierto"},
+{id:"football",category:"Football",season:"Seasonal",city:"Buenos Aires",tag:{es:"FÚTBOL",en:"FOOTBALL",pt:"FUTEBOL"},
+title:{es:"River / Boca — Experiencia de partido",en:"River / Boca — Match Experience",pt:"River / Boca — Experiência de jogo"},
+blurb:{es:"Partido + coordinación + recomendaciones para que salga perfecto.",en:"Match + coordination + recommendations so it runs perfectly.",pt:"Jogo + coordenação + recomendações para sair perfeito."},
+priceBadge:{es:"Según partido",en:"Depends on match",pt:"Depende do jogo"},overview:{es:"Armamos el matchday: coordinación y soporte.",en:"We build the matchday: coordination and support.",pt:"Montamos o dia do jogo: coordenação e suporte."},
+includes:{es:["Plan/horarios recomendados","Coordinación de componentes","Soporte"],en:["Plan/timing recommendation","Component coordination","Support"],pt:["Recomendação de plano/horários","Coordenação de componentes","Suporte"]},
+itinerary:{es:["Brief + fecha","Opciones","Confirmación","Soporte"],en:["Brief + date","Options","Confirmation","Support"],pt:["Brief + data","Opções","Confirmação","Suporte"]},
+terms:{es:["Sujeto a disponibilidad","Reglas del estadio/organizador"],en:["Subject to availability","Stadium/organizer rules apply"],pt:["Sujeito a disponibilidade","Regras do estádio/organizador"]},
+image:IMG,search:"river boca partido futbol"},
+{id:"wc26",category:"World Cup 2026",season:"2026",city:"Mexico / USA / Canada",tag:{es:"WORLD CUP 2026",en:"WORLD CUP 2026",pt:"WORLD CUP 2026"},
+title:{es:"World Cup 2026 — Paquetes all-in",en:"World Cup 2026 — All-in packages",pt:"World Cup 2026 — Pacotes all-in"},
+blurb:{es:"Vuelos + hotel + traslados + experiencias. Todo coordinado.",en:"Flights + hotel + transfers + experiences. Fully coordinated.",pt:"Voos + hotel + traslados + experiências. Tudo coordenado."},
+priceBadge:{es:"Desde USD",en:"From USD",pt:"A partir de USD"},
+overview:{es:"Paquetes completos con operadores/partners: vuelos, hospedaje, traslados y experiencia según disponibilidad.",
+en:"Full packages with operators/partners: flights, lodging, transfers and match experience subject to availability.",
+pt:"Pacotes completos com operadores/parceiros: voos, hospedagem, traslados e experiência do jogo sujeito a disponibilidade."},
+includes:{es:["Asesoramiento por ciudad/fechas","Itinerario","Coordinación con operador","Soporte durante el viaje"],
+en:["City/date advising","Itinerary","Operator coordination","Support during travel"],
+pt:["Assessoria por cidade/datas","Roteiro","Coordenação com operador","Suporte durante a viagem"]},
+itinerary:{es:["Brief","Propuesta","Reserva/confirmación","Acompañamiento"],en:["Brief","Proposal","Booking/confirmation","Assistance"],pt:["Brief","Proposta","Reserva/confirmação","Acompanhamento"]},
+terms:{es:["Sujetos a condiciones del operador","Tarifas pueden variar por disponibilidad","Documentación a cargo del viajero"],
+en:["Operator terms apply","Rates may vary by availability","Traveler handles documentation"],
+pt:["Regras do operador se aplicam","Tarifas podem variar por disponibilidade","Documentação por conta do viajante"]},
+image:IMG,search:"world cup 2026 package mexico usa canada"},
+{id:"punta27",category:"Summer 2027",season:"Summer 2027",city:"Punta del Este",tag:{es:"PUNTA 2027",en:"PUNTA 2027",pt:"PUNTA 2027"},
+title:{es:"Punta del Este — Temporada 2027",en:"Punta del Este — Season 2027",pt:"Punta del Este — Temporada 2027"},
+blurb:{es:"Mesas, boats, day trips y planes premium de verano.",en:"Tables, boats, day trips and premium summer plans.",pt:"Mesas, barcos, passeios e planos premium de verão."},
+priceBadge:{es:"Pre-registrate",en:"Pre-register",pt:"Pré-cadastro"},
+overview:{es:"Armamos tu agenda con experiencias premium y logística resuelta.",en:"We build your agenda with premium experiences and smooth logistics.",pt:"Montamos sua agenda com experiências premium e logística."},
+includes:{es:["Curaduría por fechas","Coordinación de actividades","Recomendaciones + timing","Soporte"],en:["Date-based curation","Activities coordination","Recommendations + timing","Support"],pt:["Curadoria por datas","Coordenação de atividades","Recomendações + horários","Suporte"]},
+itinerary:{es:["Brief","Agenda","Confirmación","Soporte en destino"],en:["Brief","Agenda","Confirmation","On-destination support"],pt:["Brief","Agenda","Confirmação","Suporte no destino"]},
+terms:{es:["Sujeto a disponibilidad","Actividades por partners locales"],en:["Subject to availability","Activities by local partners"],pt:["Sujeito a disponibilidade","Atividades por parceiros locais"]},
+image:IMG,search:"punta del este verano 2027 barco gorriti"},
+{id:"mdq27",category:"Summer 2027",season:"Summer 2027",city:"Mar del Plata",tag:{es:"MDQ 2027",en:"MDQ 2027",pt:"MDQ 2027"},
+title:{es:"Mar del Plata — Temporada 2027",en:"Mar del Plata — Season 2027",pt:"Mar del Plata — Temporada 2027"},
+blurb:{es:"Mute, sunsets, paradores y logística para grupos.",en:"Mute, sunsets, beach clubs and group logistics.",pt:"Mute, sunsets, beach clubs e logística para grupos."},
+priceBadge:{es:"Pre-registrate",en:"Pre-register",pt:"Pré-cadastro"},
+overview:{es:"Temporada con eventos y experiencias de playa. Todo prolijo y coordinado.",en:"Season with events and beach experiences. Neat and coordinated.",pt:"Temporada com eventos e experiências de praia. Organizado e coordenado."},
+includes:{es:["Curaduría de fechas clave","Coordinación de experiencias","Soporte"],en:["Key-date curation","Experience coordination","Support"],pt:["Curadoria de datas-chave","Coordenação de experiências","Suporte"]},
+itinerary:{es:["Brief","Agenda","Confirmación","Soporte"],en:["Brief","Agenda","Confirmation","Support"],pt:["Brief","Agenda","Confirmação","Suporte"]},
+terms:{es:["Sujeto a disponibilidad"],en:["Subject to availability"],pt:["Sujeito a disponibilidade"]},
+image:IMG,search:"mar del plata verano 2027 mute"},
+{id:"tulum27",category:"Summer 2027",season:"Summer 2027",city:"Tulum",tag:{es:"TULUM 2027",en:"TULUM 2027",pt:"TULUM 2027"},
+title:{es:"Tulum — Temporada 2027",en:"Tulum — Season 2027",pt:"Tulum — Temporada 2027"},
+blurb:{es:"Agenda premium: beach clubs, nightlife y logística internacional.",en:"Premium agenda: beach clubs, nightlife and international logistics.",pt:"Agenda premium: beach clubs, nightlife e logística internacional."},
+priceBadge:{es:"Pre-registrate",en:"Pre-register",pt:"Pré-cadastro"},
+overview:{es:"Experiencias curadas para Tulum: diseño de plan, coordinación con partners y soporte.",en:"Curated Tulum experiences: plan design, partner coordination and support.",pt:"Experiências curadas em Tulum: desenho do plano, coordenação e suporte."},
+includes:{es:["Curaduría + recomendaciones","Coordinación con partners","Soporte durante el viaje"],en:["Curation + recommendations","Partner coordination","Support during travel"],pt:["Curadoria + recomendações","Coordenação com parceiros","Suporte durante a viagem"]},
+itinerary:{es:["Brief","Propuesta","Confirmación","Soporte"],en:["Brief","Proposal","Confirmation","Support"],pt:["Brief","Proposta","Confirmação","Suporte"]},
+terms:{es:["Sujeto a disponibilidad","Documentación a cargo del viajero"],en:["Subject to availability","Traveler handles documentation"],pt:["Sujeito a disponibilidade","Documentação por conta do viajante"]},
+image:IMG,search:"tulum verano 2027 mexico"}
+];
+
+const $=(q,e=document)=>e.querySelector(q); const $$=(q,e=document)=>Array.from(e.querySelectorAll(q));
+let currentLang=localStorage.getItem("ee_lang")||"es"; if(!I18N[currentLang]) currentLang="es";
+$("#langSelect").value=currentLang;
+
+function t(k){return (I18N[currentLang]&&I18N[currentLang][k])?I18N[currentLang][k]:(I18N.es[k]||k);}
+function safeText(o){return (o&&o[currentLang])||o?.es||o?.en||o?.pt||"";}
+function openWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`; window.open(url,"_blank","noopener,noreferrer");}
+function applyI18n(){
+  $$("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n"); const v=t(k); if(typeof v==="string"&&v.includes("<")) el.innerHTML=v; else el.textContent=v;});
+  $("#mail").textContent=CONTACT_EMAIL; $("#year").textContent=new Date().getFullYear();
+  renderChips(); renderGrid(); if(selectedExp) openExperience(selectedExp,true);
+}
+$("#langSelect").addEventListener("change",()=>{currentLang=$("#langSelect").value; localStorage.setItem("ee_lang",currentLang); applyI18n();});
+
+const drawer=$("#drawer"); function setDrawer(open){drawer.classList.toggle("open",open); drawer.setAttribute("aria-hidden",String(!open)); document.body.style.overflow=open?"hidden":"";}
+$("#openMenu")?.addEventListener("click",()=>setDrawer(true)); $("#closeMenu")?.addEventListener("click",()=>setDrawer(false));
+drawer.addEventListener("click",(e)=>{if(e.target===drawer)setDrawer(false)}); $$(".drawerLink").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
+
+function goCatalog(){document.getElementById("catalog")?.scrollIntoView({behavior:"smooth",block:"start"}); setDrawer(false);}
+["#catalogCTA","#heroCatalog","#drawerCatalog"].forEach(id=>$(id)?.addEventListener("click",goCatalog));
+
+function genericInfo(){openWhatsApp(t("wa_generic")+`\n\nMail: ${CONTACT_EMAIL}`); setDrawer(false);}
+["#infoCTA","#heroInfo","#catalogInfo","#bottomInfo","#drawerInfo","#waFloatBtn"].forEach(id=>$(id)?.addEventListener("click",genericInfo));
+
+const chipsEl=$("#chips"), searchEl=$("#search"), grid=$("#pkgGrid"), emptyState=$("#emptyState");
+let activeCategory="All";
+const CATS=CATEGORIES;
+
+function renderChips(){
+  chipsEl.innerHTML="";
+  CATS.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="chip"+(c.key===activeCategory?" active":""); b.type="button";
+    b.textContent=c.label[currentLang]||c.label.es;
+    b.addEventListener("click",()=>{activeCategory=c.key; renderChips(); renderGrid();});
+    chipsEl.appendChild(b);
+  });
+}
+searchEl.addEventListener("input",()=>renderGrid());
+function matches(exp,q){
+  if(!q) return true;
+  const s=((exp.search||"")+" "+safeText(exp.title)+" "+safeText(exp.blurb)+" "+(exp.city||"")+" "+(exp.category||"")).toLowerCase();
+  return s.includes(q.toLowerCase());
+}
+function renderGrid(){
+  const q=searchEl.value.trim();
+  const list=EXPERIENCES.filter(exp=>(activeCategory==="All"||exp.category===activeCategory)&&matches(exp,q));
+  grid.innerHTML=""; emptyState.style.display=list.length?"none":"block";
+  list.forEach(exp=>{
+    const el=document.createElement("article"); el.className="pkg"; el.tabIndex=0; el.setAttribute("role","button");
+    el.innerHTML=`<div class="pkgImg"><img src="${exp.image||IMG}" alt="${safeText(exp.title)}"/>${exp.priceBadge?`<div class="price">${safeText(exp.priceBadge)}</div>`:""}</div>
+    <div class="pkgBody"><div class="tag">${safeText(exp.tag)||exp.category}</div><h3>${safeText(exp.title)}</h3><p>${safeText(exp.blurb)}</p>
+    <div class="miniRow"><span class="mini">${exp.city}</span><span class="mini">${exp.season}</span><span class="mini">${exp.category}</span></div></div>`;
+    el.addEventListener("click",()=>openExperience(exp)); el.addEventListener("keydown",(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); openExperience(exp);}});
+    grid.appendChild(el);
+  });
+}
+
+// Modal logic
+const overlay=$("#modalOverlay"), closeModalBtn=$("#closeModal");
+const modalTag=$("#modalTag"), modalName=$("#modalName"), modalMeta=$("#modalMeta"), modalImg=$("#modalImg");
+const modalOverview=$("#modalOverview"), modalIncludes=$("#modalIncludes"), modalItinerary=$("#modalItinerary"), modalTerms=$("#modalTerms");
+const panelOverview=$("#panelOverview"), panelIncludes=$("#panelIncludes"), panelItinerary=$("#panelItinerary"), panelTerms=$("#panelTerms");
+const modalInfo=$("#modalInfo"), modalCopy=$("#modalCopy");
+let selectedExp=null;
+
+function setModal(open){overlay.style.display=open?"grid":"none"; overlay.style.placeItems=open?"center":""; overlay.setAttribute("aria-hidden",String(!open)); document.body.style.overflow=open?"hidden":"";}
+closeModalBtn.addEventListener("click",()=>setModal(false));
+overlay.addEventListener("click",(e)=>{if(e.target===overlay)setModal(false)});
+document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&overlay.style.display!=="none")setModal(false)});
+
+function setTab(tab){
+  $$("#modalTabs .chip").forEach(b=>b.classList.toggle("active",b.getAttribute("data-tab")===tab));
+  panelOverview.style.display=(tab==="overview")?"block":"none";
+  panelIncludes.style.display=(tab==="includes")?"block":"none";
+  panelItinerary.style.display=(tab==="itinerary")?"block":"none";
+  panelTerms.style.display=(tab==="terms")?"block":"none";
+}
+$$("#modalTabs .chip").forEach(b=>b.addEventListener("click",()=>setTab(b.getAttribute("data-tab"))));
+
+function openExperience(exp,refreshOnly=false){
+  selectedExp=exp;
+  modalTag.textContent=safeText(exp.tag)||exp.category;
+  modalName.textContent=safeText(exp.title);
+  modalMeta.textContent=`${exp.city} · ${exp.season} · ${exp.category}`;
+  modalImg.src=exp.image||IMG; modalImg.alt=safeText(exp.title);
+  modalOverview.textContent=safeText(exp.overview);
+  modalIncludes.innerHTML=""; (exp.includes?.[currentLang]||exp.includes?.es||[]).forEach(x=>{const li=document.createElement("li"); li.textContent=x; modalIncludes.appendChild(li);});
+  modalItinerary.innerHTML=""; (exp.itinerary?.[currentLang]||exp.itinerary?.es||[]).forEach(x=>{const li=document.createElement("li"); li.textContent=x; modalItinerary.appendChild(li);});
+  modalTerms.innerHTML=""; (exp.terms?.[currentLang]||exp.terms?.es||[]).forEach(x=>{const li=document.createElement("li"); li.textContent=x; modalTerms.appendChild(li);});
+  setTab("overview");
+  if(!refreshOnly) setModal(true);
+}
+function buildMessage(exp){
+  const title=safeText(exp.title);
+  const meta=`${exp.city} · ${exp.season} · ${exp.category}`;
+  const includes=(exp.includes?.[currentLang]||exp.includes?.es||[]).map(x=>`- ${x}`).join("\n");
+  return `${t("wa_generic")}\n\nExperiencia: ${title}\n${meta}\n\nIncluye:\n${includes}\n\nMail: ${CONTACT_EMAIL}`;
+}
+modalInfo.addEventListener("click",()=>{if(!selectedExp)return; openWhatsApp(buildMessage(selectedExp));});
+modalCopy.addEventListener("click",async()=>{if(!selectedExp)return; try{await navigator.clipboard.writeText(buildMessage(selectedExp));}catch(e){} });
+
+applyI18n();
+</script>
+</body></html>
